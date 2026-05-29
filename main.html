@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixPhone | Reparación Profesional de iPhone en Maldonado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --bg-tertiary: #e8e8ed;
+            --text: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --text-tertiary: #aeaeb2;
+            --accent: #0071e3;
+            --accent-hover: #0077ed;
+            --accent-light: #e8f2fd;
+            --card: #ffffff;
+            --card-shadow: 0 2px 16px rgba(0,0,0,0.04), 0 8px 32px rgba(0,0,0,0.04);
+            --card-hover-shadow: 0 4px 24px rgba(0,0,0,0.08), 0 12px 40px rgba(0,0,0,0.06);
+            --border: #e5e5e7;
+            --border-light: #f0f0f2;
+            --glass: rgba(255,255,255,0.8);
+            --glass-blur: saturate(180%) blur(20px);
+            --success: #34c759;
+            --warning: #ff9500;
+            --error: #ff3b30;
+            --transition: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        .dark {
+            --bg: #000000;
+            --bg-secondary: #1c1c1e;
+            --bg-tertiary: #2c2c2e;
+            --text: #f5f5f7;
+            --text-secondary: #98989d;
+            --text-tertiary: #636366;
+            --accent: #2997ff;
+            --accent-hover: #40a9ff;
+            --accent-light: #1a2a3a;
+            --card: #1c1c1e;
+            --card-shadow: 0 2px 16px rgba(0,0,0,0.2), 0 8px 32px rgba(0,0,0,0.2);
+            --card-hover-shadow: 0 4px 24px rgba(0,0,0,0.4), 0 12px 40px rgba(0,0,0,0.3);
+            --border: #2c2c2e;
+            --border-light: #3a3a3c;
+            --glass: rgba(28,28,30,0.8);
+            --success: #30d158;
+            --warning: #ff9f0a;
+            --error: #ff453a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            transition: background-color var(--transition), color var(--transition);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            letter-spacing: -0.01em;
+        }
+
+        /* Navbar profesional */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-bottom: 0.5px solid var(--border);
+            transition: all var(--transition);
+        }
+
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 48px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.8rem;
+            transition: color var(--transition);
+            letter-spacing: -0.01em;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .theme-toggle {
+            background: var(--bg-secondary);
+            border: 0.5px solid var(--border);
+            color: var(--text);
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0.4rem;
+            border-radius: 50%;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--text-tertiary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Secciones generales */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            background: var(--accent-light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4.5vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            max-width: 560px;
+            margin-bottom: 2.5rem;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.6rem;
+            border-radius: 2.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            letter-spacing: -0.01em;
+            border: none;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(0,113,227,0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-ghost {
+            background: var(--bg-secondary);
+            color: var(--text);
+            border: 0.5px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--text-tertiary);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .divider {
+            width: 100%;
+            height: 0.5px;
+            background: var(--border);
+            margin: 2rem 0;
+        }
+
+        /* Hero */
+        .hero {
+            padding-top: 8rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .innovation-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent-light);
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--accent);
+            width: fit-content;
+            border: 0.5px solid var(--accent);
+            opacity: 0.9;
+        }
+
+        .hero-visual {
+            background: var(--bg-secondary);
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            border: 0.5px solid var(--border);
+            box-shadow: var(--card-shadow);
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1rem 0.5rem;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -0.03em;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-weight: 500;
+        }
+
+        .availability-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg);
+            border-radius: 1rem;
+            border: 0.5px solid var(--border);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        /* Servicios */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .service-card {
+            background: var(--card);
+            border: 0.5px solid var(--border);
+            border-radius: 1.25rem;
+            padding: 1.75rem 1.5rem;
+            transition: all var(--transition);
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            cursor: default;
+        }
+
+        .service-card:hover {
+            box-shadow: var(--card-hover-shadow);
+            border-color: var(--text-tertiary);
+            transform: translateY(-2px);
+        }
+
+        .service-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-secondary);
+            border-radius: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--accent);
+            transition: all var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .service-badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.25rem 0.6rem;
+            border-radius: 0.5rem;
+            background: var(--success);
+            color: #fff;
+        }
+
+        .service-card h3 {
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .service-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+            border-top: 0.5px solid var(--border);
+        }
+
+        .service-time {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .service-time i {
+            font-size: 0.7rem;
+            color: var(--warning);
+        }
+
+        .service-price {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        /* Agenda */
+        .agenda-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .form-card {
+            background: var(--card);
+            border: 0.5px solid var(--border);
+            border-radius: 1.5rem;
+            padding: 2.25rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .form-steps {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-step {
+            height: 4px;
+            flex: 1;
+            background: var(--bg-tertiary);
+            border-radius: 1rem;
+        }
+
+        .form-step.completed {
+            background: var(--accent);
+        }
+
+        .form-step.active {
+            background: var(--accent);
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 4px var(--accent); }
+            50% { box-shadow: 0 0 12px var(--accent); }
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.8rem;
+            margin-bottom: 0.35rem;
+            color: var(--text-secondary);
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 0.75rem;
+            border: 0.5px solid var(--border);
+            background: var(--bg-secondary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text);
+            transition: all var(--transition);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0,113,227,0.1);
+            background: var(--bg);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .tracker-card {
+            background: var(--card);
+            border: 0.5px solid var(--border);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .tracker-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .tracker-header h3 {
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .tracker-id {
+            font-family: 'SF Mono', 'Courier New', monospace;
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            background: var(--bg-secondary);
+            padding: 0.3rem 0.6rem;
+            border-radius: 0.4rem;
+            letter-spacing: 0.04em;
+        }
+
+        .status-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0.9rem 1rem;
+            background: var(--bg-secondary);
+            border-radius: 0.9rem;
+            border: 0.5px solid transparent;
+            transition: all var(--transition);
+        }
+
+        .status-step.active {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+
+        .status-step.completed {
+            opacity: 0.6;
+        }
+
+        .status-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+        }
+
+        .status-step.active .status-icon {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .status-step.completed .status-icon {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .status-info strong {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-info span {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Sobre Nosotros */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .about-text strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .cert-badges {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .cert-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--bg-secondary);
+            border: 0.5px solid var(--border);
+            padding: 0.5rem 0.9rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .cert-badge i {
+            color: var(--accent);
+            font-size: 0.7rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .highlight-box {
+            background: var(--card);
+            border: 0.5px solid var(--border);
+            border-radius: 1.1rem;
+            padding: 1.6rem 1.4rem;
+            text-align: center;
+            transition: all var(--transition);
+            box-shadow: var(--card-shadow);
+        }
+
+        .highlight-box:hover {
+            border-color: var(--accent);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .highlight-box .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -0.03em;
+            margin-bottom: 0.25rem;
+        }
+
+        .highlight-box .label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Contacto */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-card {
+            background: var(--card);
+            border: 0.5px solid var(--border);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.9rem 0;
+            border-bottom: 0.5px solid var(--border-light);
+            text-decoration: none;
+            color: var(--text);
+            transition: all var(--transition);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-item:hover {
+            color: var(--accent);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .contact-item strong {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .contact-item span {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.9rem;
+            background: #25D366;
+            color: #fff;
+            border-radius: 0.9rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            margin-top: 1.25rem;
+            transition: all var(--transition);
+            letter-spacing: -0.01em;
+        }
+
+        .whatsapp-btn:hover {
+            background: #1fb855;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(37,211,102,0.3);
+        }
+
+        .map-container {
+            background: var(--bg-secondary);
+            border-radius: 1.5rem;
+            border: 0.5px solid var(--border);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .map-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 0.5px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .map-header i {
+            color: var(--error);
+        }
+
+        .map-body {
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-tertiary);
+            position: relative;
+        }
+
+        .map-pin {
+            position: absolute;
+            font-size: 2.5rem;
+            color: var(--error);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .map-address {
+            padding: 1rem 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .map-address i {
+            color: var(--accent);
+            margin-right: 0.35rem;
+        }
+
+        .business-hours {
+            margin-top: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            padding: 1.25rem 1.5rem;
+            border: 0.5px solid var(--border);
+        }
+
+        .business-hours h4 {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-secondary);
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            font-size: 0.85rem;
+            border-bottom: 0.5px solid var(--border-light);
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .hours-row .day {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .hours-row .time {
+            color: var(--text-secondary);
+        }
+
+        .hours-row .time.today {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            border-top: 0.5px solid var(--border);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer p {
+            color: var(--text-tertiary);
+            font-size: 0.8rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-tertiary);
+            font-size: 0.8rem;
+            transition: color var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 6rem;
+                gap: 2rem;
+            }
+            .agenda-grid,
+            .about-content,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .section {
+                padding: 3rem 1.2rem;
+            }
+            .stat-row {
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="#inicio" class="logo">
+                <i class="fas fa-mobile-alt"></i> FixPhone
+            </a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#agenda">Agenda Online</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="section hero" id="inicio">
+        <div class="hero-content">
+            <div class="innovation-badge">
+                <i class="fas fa-bolt"></i> Sistema de Agenda Online
+            </div>
+            <h1 class="section-title">Reparamos tu iPhone rápido, seguro y profesionalmente.</h1>
+            <p class="section-subtitle" style="margin-bottom: 1.5rem;">
+                Servicio técnico especializado Apple en el centro de Maldonado. 
+                Diagnóstico gratuito, repuestos de calidad y garantía por escrito.
+            </p>
+            <div class="btn-group">
+                <a href="#agenda" class="btn btn-primary"><i class="far fa-calendar-check"></i> Agendar reparación</a>
+                <a href="#servicios" class="btn btn-ghost"><i class="fas fa-list-ul"></i> Ver servicios</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="availability-indicator">
+                <span class="pulse-dot"></span>
+                <span>Disponible hoy — próximos turnos libres</span>
+            </div>
+            <div class="stat-row">
+                <div class="stat-item">
+                    <div class="stat-number">+500</div>
+                    <div class="stat-label">Reparaciones</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.9</div>
+                    <div class="stat-label">Calificación ★</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24h</div>
+                    <div class="stat-label">Respuesta</div>
+                </div>
+            </div>
+            <div class="divider" style="margin: 0;"></div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-secondary);">
+                <i class="fas fa-shield-alt" style="color: var(--accent);"></i>
+                Garantía de 90 días en todas las reparaciones
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="section" id="servicios">
+        <span class="section-tag">Servicios</span>
+        <h2 class="section-title">Especialistas en iPhone.</h2>
+        <p class="section-subtitle">Diagnóstico sin costo. Presupuesto transparente antes de cualquier trabajo.</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-card-header">
+                    <div class="service-icon"><i class="fas fa-mobile-screen"></i></div>
+                    <span class="service-badge">Popular</span>
+                </div>
+                <h3>Cambio de pantalla</h3>
+                <p>Reemplazo con paneles de grado original. Calibración de brillo y True Tone incluida.</p>
+                <div class="service-card-footer">
+                    <div class="service-time"><i class="fas fa-clock"></i> 45-60 min</div>
+                    <div class="service-price">Desde $U 2.500</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-header">
+                    <div class="service-icon"><i class="fas fa-battery-full"></i></div>
+                    <span class="service-badge" style="background: var(--warning);">Esencial</span>
+                </div>
+                <h3>Cambio de batería</h3>
+                <p>Baterías de alto rendimiento. Restaurá la autonomía original de tu dispositivo.</p>
+                <div class="service-card-footer">
+                    <div class="service-time"><i class="fas fa-clock"></i> 30 min</div>
+                    <div class="service-price">Desde $U 1.800</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-header">
+                    <div class="service-icon"><i class="fas fa-microchip"></i></div>
+                </div>
+                <h3>Reparación de placa</h3>
+                <p>Microsoldadura de precisión para fallos complejos. Equipo de reballing profesional.</p>
+                <div class="service-card-footer">
+                    <div class="service-time"><i class="fas fa-clock"></i> 2-4 días</div>
+                    <div class="service-price">Diagnóstico sin costo</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-header">
+                    <div class="service-icon"><i class="fas fa-plug"></i></div>
+                </div>
+                <h3>Problemas de carga</h3>
+                <p>Reemplazo de pin de carga, flex o reparación de circuito de alimentación.</p>
+                <div class="service-card-footer">
+                    <div class="service-time"><i class="fas fa-clock"></i> 1-2 horas</div>
+                    <div class="service-price">Desde $U 1.500</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-header">
+                    <div class="service-icon"><i class="fas fa-camera"></i></div>
+                </div>
+                <h3>Cámaras</h3>
+                <p>Sustitución de lentes y módulos de cámara. Recuperá la calidad de imagen.</p>
+                <div class="service-card-footer">
+                    <div class="service-time"><i class="fas fa-clock"></i> 1 hora</div>
+                    <div class="service-price">Desde $U 2.200</div>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-card-header">
+                    <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                </div>
+                <h3>Software y datos</h3>
+                <p>Restauración de sistema, recuperación de datos y actualización sin pérdida.</p>
+                <div class="service-card-footer">
+                    <div class="service-time"><i class="fas fa-clock"></i> 1-3 horas</div>
+                    <div class="service-price">Desde $U 1.200</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agenda Online -->
+    <section class="section" id="agenda">
+        <span class="section-tag">Innovación</span>
+        <h2 class="section-title">Agendá tu reparación online.</h2>
+        <p class="section-subtitle">Sin llamadas, sin esperas. Elegí fecha y hora, nosotros te confirmamos por WhatsApp.</p>
+        <div class="agenda-grid">
+            <div class="form-card">
+                <div class="form-steps">
+                    <div class="form-step completed"></div>
+                    <div class="form-step active"></div>
+                    <div class="form-step"></div>
+                </div>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="modelo">Modelo de iPhone</label>
+                        <select id="modelo" required>
+                            <option value="">Seleccioná tu modelo</option>
+                            <option>iPhone 15 Pro Max</option>
+                            <option>iPhone 15 Pro</option>
+                            <option>iPhone 15</option>
+                            <option>iPhone 14 Pro Max</option>
+                            <option>iPhone 14 Pro</option>
+                            <option>iPhone 14</option>
+                            <option>iPhone 13 Pro Max</option>
+                            <option>iPhone 13</option>
+                            <option>iPhone 12 / 12 Pro</option>
+                            <option>iPhone 11 / 11 Pro</option>
+                            <option>iPhone X / XS / XR</option>
+                            <option>iPhone 8 o anterior</option>
+                            <option>Otro dispositivo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="problema">Descripción del problema</label>
+                        <textarea id="problema" placeholder="Contanos qué le pasa a tu dispositivo. Cuantos más detalles, mejor." required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fecha">Fecha</label>
+                            <input type="date" id="fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hora">Horario</label>
+                            <select id="hora" required>
+                                <option value="">Seleccionar</option>
+                                <option>09:00</option>
+                                <option>09:30</option>
+                                <option>10:00</option>
+                                <option>10:30</option>
+                                <option>11:00</option>
+                                <option>11:30</option>
+                                <option>14:00</option>
+                                <option>14:30</option>
+                                <option>15:00</option>
+                                <option>15:30</option>
+                                <option>16:00</option>
+                                <option>16:30</option>
+                                <option>17:00</option>
+                                <option>17:30</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="contacto">Nombre y teléfono</label>
+                        <input type="text" id="contacto" placeholder="Tu nombre y número de WhatsApp" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="far fa-paper-plane"></i> Confirmar reserva
+                    </button>
+                </form>
+            </div>
+            <div>
+                <div class="tracker-card">
+                    <div class="tracker-header">
+                        <h3>Estado de reparación</h3>
+                        <span class="tracker-id">#FX-2847</span>
+                    </div>
+                    <div class="status-step completed">
+                        <div class="status-icon"><i class="fas fa-check"></i></div>
+                        <div class="status-info">
+                            <strong>Reserva confirmada</strong>
+                            <span>Tu turno fue agendado exitosamente</span>
+                        </div>
+                    </div>
+                    <div class="status-step active">
+                        <div class="status-icon"><i class="fas fa-spinner fa-pulse"></i></div>
+                        <div class="status-info">
+                            <strong>En diagnóstico</strong>
+                            <span>Revisando tu dispositivo — recibirás actualización</span>
+                        </div>
+                    </div>
+                    <div class="status-step">
+                        <div class="status-icon"><i class="fas fa-tools"></i></div>
+                        <div class="status-info">
+                            <strong>En reparación</strong>
+                            <span>Técnico asignado trabajando en tu equipo</span>
+                        </div>
+                    </div>
+                    <div class="status-step">
+                        <div class="status-icon"><i class="fas fa-box"></i></div>
+                        <div class="status-info">
+                            <strong>Listo para retirar</strong>
+                            <span>Te notificaremos por WhatsApp</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="business-hours" style="margin-top: 1.25rem;">
+                    <h4>Horarios de atención</h4>
+                    <div class="hours-row">
+                        <span class="day">Lunes a Viernes</span>
+                        <span class="time">09:00 – 18:00</span>
+                    </div>
+                    <div class="hours-row">
+                        <span class="day">Sábados</span>
+                        <span class="time">09:00 – 13:00</span>
+                    </div>
+                    <div class="hours-row">
+                        <span class="day">Domingos</span>
+                        <span class="time">Cerrado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section class="section" id="nosotros">
+        <span class="section-tag">Sobre Nosotros</span>
+        <div class="about-content">
+            <div class="about-text">
+                <h2 class="section-title">Técnicos que aman lo que hacen.</h2>
+                <p>En <strong>FixPhone</strong> somos un equipo de técnicos especializados en reparación de dispositivos Apple. Trabajamos en el <strong>centro de Maldonado</strong> con herramientas de precisión y repuestos de grado original.</p>
+                <p>Nuestro compromiso es la <strong>transparencia total</strong>: diagnóstico gratuito, presupuesto por escrito y garantía en cada reparación. Por eso desarrollamos este sistema de agenda online, para que tengas el control de tu tiempo.</p>
+                <div class="cert-badges">
+                    <span class="cert-badge"><i class="fas fa-check-circle"></i> Garantía 90 días</span>
+                    <span class="cert-badge"><i class="fas fa-check-circle"></i> Diagnóstico sin costo</span>
+                    <span class="cert-badge"><i class="fas fa-check-circle"></i> Repuestos originales</span>
+                </div>
+            </div>
+            <div class="about-highlights">
+                <div class="highlight-box">
+                    <div class="number">+500</div>
+                    <div class="label">Dispositivos reparados</div>
+                </div>
+                <div class="highlight-box">
+                    <div class="number">3 años</div>
+                    <div class="label">De trayectoria</div>
+                </div>
+                <div class="highlight-box">
+                    <div class="number">100%</div>
+                    <div class="label">Transparencia</div>
+                </div>
+                <div class="highlight-box">
+                    <div class="number">24h</div>
+                    <div class="label">Respuesta máxima</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="section" id="contacto">
+        <span class="section-tag">Contacto</span>
+        <h2 class="section-title">Estamos cerca.</h2>
+        <p class="section-subtitle">Visitá nuestro local en el centro de Maldonado o escribinos por WhatsApp.</p>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <a href="https://wa.me/59892562910" target="_blank" class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div>
+                        <strong>WhatsApp</strong>
+                        <span>092 562 910</span>
+                    </div>
+                </a>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="far fa-envelope"></i></div>
+                    <div>
+                        <strong>Email</strong>
+                        <span>info@fixphone.com.uy</span>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <strong>Dirección</strong>
+                        <span>Centro de Maldonado, Uruguay</span>
+                    </div>
+                </div>
+                <a href="https://wa.me/59892562910" target="_blank" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i> Consultar por WhatsApp
+                </a>
+            </div>
+            <div class="map-container">
+                <div class="map-header">
+                    <i class="fas fa-map-pin"></i> Ubicación
+                </div>
+                <div class="map-body">
+                    <i class="fas fa-map-marker-alt map-pin"></i>
+                    <span style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 3rem;">Mapa interactivo — Centro de Maldonado</span>
+                </div>
+                <div class="map-address">
+                    <i class="fas fa-location-dot"></i> Calle principal, entre Sarandí y Artigas — Maldonado
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>© 2025 FixPhone — Reparación profesional de iPhone en Maldonado.</p>
+            <ul class="footer-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#agenda">Agenda</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        // Modo oscuro / claro
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        const icon = themeToggle.querySelector('i');
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            if (html.classList.contains('dark')) {
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        if (localStorage.getItem('theme') === 'light') {
+            html.classList.remove('dark');
+            icon.className = 'fas fa-moon';
+        }
+
+        // Formulario de reserva
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const modelo = document.getElementById('modelo').value;
+            const fecha = document.getElementById('fecha').value;
+            const hora = document.getElementById('hora').value;
+            const contacto = document.getElementById('contacto').value;
+            
+            if (modelo && fecha && hora && contacto) {
+                alert('✅ Reserva confirmada\n\nModelo: ' + modelo + '\nFecha: ' + fecha + ' a las ' + hora + 'hs\n\nTe enviaremos la confirmación por WhatsApp al número indicado.\n\n(Tus datos están seguros — simulación de ensayo)');
+                this.reset();
+                document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active', 'completed'));
+                document.querySelector('.form-step:first-child').classList.add('active');
+            }
+        });
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Fecha mínima hoy
+        const dateInput = document.getElementById('fecha');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+    </script>
+</body>
+</html>
